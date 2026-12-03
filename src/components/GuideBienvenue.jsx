@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import Icone from './Icone.jsx'
-import { APP, JOURS_WORKSHOP, MARQUE, OUTIL } from '../lib/marque'
+import { APP, JOURS_PROGRAMME, MARQUE, OUTIL } from '../lib/marque'
 
 /**
  * Le guide de bienvenue : quelques cartes posées sur l'espace membre
@@ -77,7 +77,7 @@ function Bienvenue({ prenom, onSuivant }) {
       </h1>
 
       <p className="mt-4 text-[15px] leading-relaxed">
-        Ton accès est ouvert. Ici, tu trouves ton workshop de {JOURS_WORKSHOP} jours, les modules
+        Ton accès est ouvert. Ici, tu trouves ton programme de {JOURS_PROGRAMME} jours : le workshop, les modules
         vidéo de ta formule et ton coach IA.
       </p>
 
@@ -102,13 +102,14 @@ function Workshop({ onSuivant, dernier }) {
       <h1 className="mt-6 text-[26px] leading-tight sm:text-[32px]">
         Ton workshop
         <br />
-        en <span className="mot-cle">{JOURS_WORKSHOP} jours</span>.
+        en <span className="mot-cle">{JOURS_PROGRAMME} jours</span>.
       </h1>
 
       <p className="mt-4 text-[15px] leading-relaxed">
-        Ton jour 1 est ouvert dès maintenant. Ensuite, un nouveau jour s'ouvre chaque nuit à
-        minuit : ton offre, ton {APP} dans {OUTIL}, tes prospects, tes messages, puis ton
-        rendez-vous.
+        Tu y construis ton {APP} dans {OUTIL}, un prompt par jour. Si tu ne l'as pas fait
+        pendant l'appel, commence par le jour 0. Ton jour 1 est ouvert dès maintenant, puis un
+        nouveau jour s'ouvre chaque nuit à minuit : l'audit, la démo, tes messages, ton suivi et
+        tes devis.
       </p>
 
       <p className="mt-3 text-[15px] leading-relaxed">

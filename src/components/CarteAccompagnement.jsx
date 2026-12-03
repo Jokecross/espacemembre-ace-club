@@ -7,7 +7,7 @@ import { ACCOMPAGNEMENT } from '../lib/marque'
  * La proposition de rejoindre l'accompagnement ACE Club.
  *
  * [À VALIDER avec le client : à quel moment et comment]. Aujourd'hui, elle
- * n'apparaît qu'une fois l'essentiel reçu : les 10 jours du workshop ouverts,
+ * n'apparaît qu'une fois l'essentiel reçu : tous les jours du workshop ouverts,
  * ou tous les modules de la formule vus. Avant, une offre mise en avant au
  * milieu du programme donnerait une cible à l'objection « où est le piège ? ».
  *

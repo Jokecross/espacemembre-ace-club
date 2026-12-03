@@ -72,7 +72,7 @@ export default function Coquille({ member, equipe, etatWorkshop, children }) {
             <div className="mt-2.5 flex items-center gap-3">
               <Anneau valeur={etatWorkshop.jour / JOURS_WORKSHOP} taille={44} epaisseur={4} texte={etatWorkshop.jour} />
               <span className="text-[13px] leading-tight">
-                Jour {etatWorkshop.jour} sur {JOURS_WORKSHOP}
+                Jour {etatWorkshop.jour} / {JOURS_WORKSHOP}
                 <b className="block text-navy">Reprendre</b>
               </span>
             </div>

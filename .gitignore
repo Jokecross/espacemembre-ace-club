@@ -11,3 +11,4 @@ captures
 scripts/*prompts*.sql
 scripts/*-prive*.sql
 scripts/demo/
+dist-demo

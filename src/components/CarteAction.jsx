@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase.js'
 import Icone from './Icone.jsx'
-import { APP, JOURS_WORKSHOP, OUTIL } from '../lib/marque'
-import { JOURS } from '../lib/parcours.js'
+import { APP, JOURS_PROGRAMME, JOURS_WORKSHOP, OUTIL } from '../lib/marque'
+import { JOURS } from '../lib/atelier.js'
 
 /**
  * « Ta prochaine action » : la seule carte au contour bleu de la page, donc
@@ -111,18 +111,18 @@ function decider({ etat, intros, parcours, introFaite }) {
     }
   }
 
-  // 2. Le workshop, tant que ses dix jours ne sont pas tous ouverts.
+  // 2. Le workshop, tant que ses jours ne sont pas tous ouverts.
   if (etat && !etat.equipe && etat.jour < JOURS_WORKSHOP) {
     const neuf = etat.dispense || etat.jour === 0
     const jour = JOURS.find((j) => j.jour === etat.jour)
     return {
       etiquette: neuf ? 'Commence ici' : 'Ta prochaine action',
       icone: 'outil',
-      titre: neuf ? `Ton workshop de ${JOURS_WORKSHOP} jours` : `Jour ${etat.jour} · ${jour?.titre || 'ton workshop'}`,
+      titre: neuf ? `Ton programme de ${JOURS_PROGRAMME} jours` : `Jour ${etat.jour} · ${jour?.titre || 'ton workshop'}`,
       texte: neuf
-        ? `Un jour après l'autre : ton offre, ton ${APP} dans ${OUTIL}, tes prospects, puis ton premier rendez-vous.`
-        : jour?.resume || `Le jour ${etat.jour} de ton workshop t'attend.`,
-      details: neuf ? null : [`Jour ${etat.jour} sur ${JOURS_WORKSHOP}`],
+        ? `Un jour après l'autre, tu construis ton ${APP} dans ${OUTIL} : ton agence, l'audit d'un commerce, sa démo, tes messages et tes devis.`
+        : jour?.construit || `Le jour ${etat.jour} de ton workshop t'attend.`,
+      details: neuf ? null : [`Jour ${etat.jour} / ${JOURS_WORKSHOP}`],
       bouton: neuf ? 'Découvrir' : 'Continuer',
       lien: neuf ? '/workshop' : `/workshop/jour/${etat.jour}`,
     }
@@ -147,7 +147,7 @@ function decider({ etat, intros, parcours, introFaite }) {
     etiquette: 'Bravo',
     icone: 'valide',
     titre: 'Tu as terminé ton programme',
-    texte: `Tes modules sont vus et les ${JOURS_WORKSHOP} jours de ton workshop sont ouverts. Reviens-y dès que tu prépares un rendez-vous.`,
+    texte: `Tes modules sont vus et tous les jours de ton workshop sont ouverts. Reviens-y dès que tu prépares un rendez-vous.`,
     bouton: 'Revoir le workshop',
     lien: '/workshop',
   }

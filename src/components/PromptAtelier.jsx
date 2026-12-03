@@ -26,7 +26,7 @@ function copieDeSecours(texte) {
  * Un prompt à copier. Le texte n'est jamais retouché : ce qui est dans la base
  * est ce qui s'affiche et ce qui part dans le presse-papier.
  */
-export default function PromptCopie({ id, titre, avant, texte }) {
+export default function PromptAtelier({ id, titre, avant, texte }) {
   const [copie, setCopie] = useState(false)
   const [echec, setEchec] = useState(false)
   const [entier, setEntier] = useState(false)

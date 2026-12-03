@@ -96,7 +96,7 @@ export default function Modules({ member }) {
               <Compteur
                 valeur={etat.jour / JOURS_WORKSHOP}
                 titre="Ton workshop"
-                detail={etat.jour >= JOURS_WORKSHOP ? 'Tous les jours ouverts' : `Jour ${etat.jour} sur ${JOURS_WORKSHOP}`}
+                detail={etat.jour >= JOURS_WORKSHOP ? 'Tous les jours ouverts' : `Jour ${etat.jour} / ${JOURS_WORKSHOP}`}
                 texte={`${etat.jour}/${JOURS_WORKSHOP}`}
               />
             </>

@@ -11,18 +11,17 @@
 
 ## Contenu
 - [ ] Vidéos des 20 modules : back-office → Contenu → « Déposer la vidéo » ou « Lien vidéo » (Vimeo, Loom, Tella, Google Drive). Tant qu'il manque, l'élève voit `[À FOURNIR : vidéo du module X]`
-- [ ] Les 10 jours du workshop, back-office → Workshop 10 jours, pour chaque jour : étapes (une par ligne), **prompt**, vidéo, consignes « Avant demain » (facultatif)
-- [ ] Les consignes générales du workshop (temps par jour, réglages de Base44…) → `COMMENT_CA_MARCHE` dans `src/lib/parcours.js` (dernière ligne `[À FOURNIR]`)
-- [ ] Vidéo « à regarder avant le jour 1 » (facultatif) → back-office → Workshop 10 jours → Le rythme
-- [ ] Prompts « Si ça ne marche pas » (facultatif) → `SECOURS.prompts` dans `src/lib/parcours.js`, textes dans le back-office. La page reste masquée tant que la liste est vide
+- [ ] Les 16 prompts du workshop « Atelier » : passer `~/CRM ACE Club/scripts/installation-workshop-atelier.sql` dans le SQL Editor (il doit finir par « ATELIER OK | 7 jours | 16 prompts »)
+- [ ] Vidéos des jours (facultatif) → back-office → Workshop Atelier → Modifier
+- [ ] Vidéo « à regarder avant le jour 1 » (facultatif) → back-office → Workshop Atelier → Le rythme et le jour 0
 - [ ] Outils recommandés (Base44 et les autres, codes promo s'il y en a) → back-office → Outils
 
-## Coach IA sur WhatsApp
-- [ ] [À FOURNIR] lien WhatsApp du coach (`https://wa.me/…`) → `COACH_WHATSAPP` dans `src/lib/marque.js`
-- [ ] [À VALIDER] ce que fait le coach, et à quelles heures (la page de vente dit « jour et nuit », aussi à valider). Retirer la mention `[À VALIDER]` de `src/components/CarteCoach.jsx` une fois validé
+## Coach IA
+- [x] Plus de lien à fournir : comme dans le template, l'élève construit son coach au jour 1 dans son app Atelier et le connecte lui-même à WhatsApp. La carte du coach mène au jour 1.
+- [ ] [À VALIDER] la page de vente dit « jour et nuit » : le coach répond dans l'app et sur WhatsApp dès que l'élève l'a construit.
 
 ## Accompagnement ACE Club
-- [ ] [À VALIDER avec le client : à quel moment et comment]. Aujourd'hui : carte en bas de l'accueil, affichée quand les 10 jours du workshop sont ouverts ou quand tous les modules de la formule sont vus (`src/pages/Modules.jsx`, `CarteAccompagnement visible=…`)
+- [ ] [À VALIDER avec le client : à quel moment et comment]. Aujourd'hui : carte en bas de l'accueil, affichée quand tous les jours du workshop sont ouverts ou quand tous les modules de la formule sont vus (`src/pages/Modules.jsx`, `CarteAccompagnement visible=…`)
 - [ ] [À FOURNIR] texte (2-3 phrases) et lien → back-office → Accompagnement, puis cocher « Afficher la carte aux élèves ». Aucun prix, aucun chiffre de revenus, aucune promesse de gain
 
 ## À valider avec le client

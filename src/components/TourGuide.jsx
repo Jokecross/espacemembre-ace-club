@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
-import { APP, JOURS_WORKSHOP, OUTIL } from '../lib/marque'
+import { APP, JOURS_PROGRAMME, OUTIL } from '../lib/marque'
 
 /**
  * Le tour de l'espace membre, juste après le guide de bienvenue.
@@ -22,9 +22,9 @@ const ARRETS = [
   },
   {
     cle: 'workshop',
-    titre: `Ton workshop de ${JOURS_WORKSHOP} jours`,
+    titre: `Ton programme de ${JOURS_PROGRAMME} jours`,
     texte:
-      `Un jour s'ouvre chaque nuit. Ton offre, ton ${APP} dans ${OUTIL}, tes prospects, puis ton rendez-vous : c'est la partie qu'il ne faut pas sauter.`,
+      `Un jour s'ouvre chaque nuit. Tu construis ton ${APP} dans ${OUTIL} : ton agence et ton coach, l'audit, la démo, tes messages, ton suivi et tes devis. C'est la partie qu'il ne faut pas sauter.`,
   },
   {
     cle: 'outils',

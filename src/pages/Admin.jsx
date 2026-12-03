@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
-import { ACCOMPAGNEMENT, JOURS_WORKSHOP, MARQUE } from '../lib/marque.js'
+import { ACCOMPAGNEMENT, MARQUE } from '../lib/marque.js'
 import Contenu from './Contenu.jsx'
 import WorkshopAdmin from './WorkshopAdmin.jsx'
+import PromptJ0 from '../components/PromptJ0.jsx'
 import SuiviWorkshop from './SuiviWorkshop.jsx'
 
 /* Ce que chacun voit du back-office. Un setter génère des invitations et
@@ -15,7 +16,7 @@ const ONGLETS = [
   ['membres',        'Membres',     false],
   ['formules',       'Formules',    false],
   ['contenu',        'Contenu',     false],
-  ['workshop',       `Workshop ${JOURS_WORKSHOP} jours`, false],
+  ['workshop',       'Workshop Atelier', false],
   ['outils',         'Outils',      false],
   ['accompagnement', 'Accompagnement', false],
 ]
@@ -193,6 +194,7 @@ function Invitations({ admin }) {
         </div>
       )}
 
+      <PromptJ0 />
 
       <div className="card mt-5 overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
@@ -316,7 +318,7 @@ function Accompagnement() {
     <form onSubmit={enregistrer} className="card max-w-2xl space-y-4 p-6">
       <p className="text-sm">
         La carte « Rejoins l'accompagnement ACE Club » de l'accueil des élèves. Elle n'apparaît
-        qu'une fois <b className="text-navy">les {JOURS_WORKSHOP} jours du workshop ouverts</b>, ou
+        qu'une fois <b className="text-navy">tous les jours du workshop ouverts</b>, ou
         tous les modules de leur formule vus.{' '}
         <span className="todo">[À VALIDER avec le client : à quel moment et comment]</span>
       </p>

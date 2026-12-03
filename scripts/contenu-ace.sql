@@ -10,12 +10,13 @@
 --         Mensuel Builder (mensuel)         modules 1 à 8
 --         Annuel Starter  (annuel)          modules 1 à 14
 --         Annuel Builder  (annuel_builder)  modules 1 à 20
---    4. les titres et résumés des 10 jours du workshop (sans prompt) ;
+--    4. les titres et résumés des 7 jours du workshop « Atelier » (sans prompt) ;
 --    5. la carte « accompagnement ACE Club », éteinte.
 --
 --  Ce qu'il ne pose PAS : aucune vidéo (à déposer dans le back-office,
---  onglet Contenu), aucun prompt (onglet Workshop 10 jours). Aucun prompt
---  n'entre jamais dans ce dépôt.
+--  onglet Contenu), aucun prompt (onglet Workshop, ou le fichier
+--  ~/CRM ACE Club/scripts/installation-workshop-atelier.sql, hors git).
+--  Aucun prompt n'entre jamais dans ce dépôt.
 --
 --  Rejouer ce fichier ne touche ni aux vidéos déjà déposées, ni aux
 --  progressions des élèves, ni aux prompts, ni aux textes déjà retouchés
@@ -104,22 +105,21 @@ on conflict (module_id, position) do update set title = excluded.title;
 -- Attendu : mensuel 8, annuel 14, annuel_builder 20.
 
 -- ---------------------------------------------------------------------
--- 4. Les 10 jours du workshop : titres et résumés, rien d'autre
+-- 4. Les 7 jours du workshop « Atelier » : titres et résumés, rien d'autre
 -- ---------------------------------------------------------------------
--- INSTALLATION.sql sème déjà les 10 jours avec leurs titres : on ne touche
--- jamais au titre, on ne pose le résumé que s'il est vide. Les étapes, la
--- vidéo et les prompts : [À FOURNIR], dans le back-office.
+-- Jour 0 + 7 jours : le jour 0 n'est pas une ligne (son prompt est dans
+-- workshop_reglages.prompt_j0). INSTALLATION.sql sème déjà les 7 jours avec
+-- leurs titres : on ne touche jamais au titre, on ne pose le résumé que s'il
+-- est vide. Les textes de chaque jour sont dans src/lib/atelier.js ; les
+-- prompts, jamais ici.
 insert into public.workshop_jours (jour, titre, resume) values
-  ( 1, 'Ton offre et ta cible',        'Tu choisis les commerces que tu vises et ce que tu leur vends.'),
-  ( 2, 'Ton premier site avec l’IA',   'Tu sors un vrai site avec le logiciel IA partenaire, sans coder.'),
-  ( 3, 'Le rendre pro',                'Textes, photos, version mobile, mise en ligne.'),
-  ( 4, 'Ton prix',                     'Tu fixes le prix du site et celui de l’abonnement mensuel.'),
-  ( 5, 'Trouver tes prospects',        'Tu fais la liste des commerces à contacter autour de toi.'),
-  ( 6, 'La maquette qui vend',         'Tu prépares le site d’un prospect avant même de l’appeler.'),
-  ( 7, 'Tes premiers messages',        'Tu contactes tes prospects avec les messages fournis.'),
-  ( 8, 'Les relances',                 'Tu relances et tu décroches tes premiers rendez-vous.'),
-  ( 9, 'Le rendez-vous',               'Tu montres la maquette et tu annonces ton prix.'),
-  (10, 'Le premier oui',               'Tu signes, tu encaisses l’acompte et tu livres.')
+  (1, 'Ton agence et ton coach IA', 'Ta page Mon agence, puis ton coach IA, dans ton app et sur WhatsApp.'),
+  (2, 'L''audit d''un commerce',    'Une note sur 100, ses 3 manques et ce que tu peux lui vendre.'),
+  (3, 'La démo du site',            'Le site de démo d''un commerce, à montrer au gérant sur ton téléphone.'),
+  (4, 'Le kit Google et contenu',   'Sa fiche Google, 10 posts et 5 réponses à ses avis.'),
+  (5, 'Le message d''approche',     'Tes messages pour le contacter, puis tu le contactes pour de vrai.'),
+  (6, 'Le suivi',                   'Ton tableau de suivi et tes relances du jour.'),
+  (7, 'Le devis et l''argent',      'Tes devis en PDF, tes factures et ce que tu as encaissé.')
 on conflict (jour) do update
   set resume = coalesce(nullif(public.workshop_jours.resume, ''), excluded.resume);
 
@@ -175,5 +175,5 @@ select p.code, p.label, count(pm.module_id) as modules
  group by p.code, p.label, p.rank
  order by p.rank;
 
--- 10 lignes attendues, prompts vides au départ.
+-- 7 lignes attendues (les prompts viennent de installation-workshop-atelier.sql).
 select jour, titre, (prompt is not null) as a_un_prompt from public.workshop_jours order by jour;

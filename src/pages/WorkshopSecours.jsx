@@ -1,20 +1,15 @@
-import { Link, Navigate } from 'react-router-dom'
-import PromptCopie from '../components/PromptCopie.jsx'
+import { Link } from 'react-router-dom'
+import PromptAtelier from '../components/PromptAtelier.jsx'
 import Icone from '../components/Icone.jsx'
-import { textePromptSecours, useWorkshop } from '../lib/useWorkshop.js'
-import { SECOURS } from '../lib/parcours.js'
+import { textePrompt, useWorkshop } from '../lib/useWorkshop.js'
+import { SECOURS } from '../lib/atelier.js'
 
-/**
- * Les prompts de secours, ouverts à tous quel que soit le jour.
- * [À FOURNIR] La liste est vide pour l'instant (src/lib/parcours.js) : la
- * page n'est alors pas proposée, et son adresse ramène au workshop.
- */
+/** Les six prompts de secours, ouverts à tous quel que soit le jour. */
 export default function WorkshopSecours() {
-  const { reglages } = useWorkshop()
-  if (!SECOURS.prompts.length) return <Navigate to="/workshop" replace />
+  const { jours, reglages } = useWorkshop()
 
   return (
-    <>
+    <div className="max-w-[860px]">
       <Link
         to="/workshop"
         className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-muted hover:text-navy"
@@ -29,9 +24,15 @@ export default function WorkshopSecours() {
         <p className="mt-6 text-muted">Chargement…</p>
       ) : (
         SECOURS.prompts.map((p) => (
-          <PromptCopie key={p.id} id={p.id} titre={p.titre} avant={p.avant} texte={textePromptSecours(p.id, reglages)} />
+          <PromptAtelier
+            key={p.id}
+            id={p.id}
+            titre={p.titre}
+            avant={p.avant}
+            texte={textePrompt(p.id, jours, reglages)}
+          />
         ))
       )}
-    </>
+    </div>
   )
 }
